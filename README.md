@@ -126,6 +126,9 @@ Validate the HTML and CSS code and execute the web application in Localhost.
 
 ## OUTPUT
 
+<img width="1917" height="1017" alt="Screenshot 2026-12-06 172918" src="https://github.com/user-attachments/assets/195a6cde-1c97-45b7-b070-b58c5e8ec9da" />
+<img width="1907" height="1073" alt="Screenshot 2026-12-06 173110" src="https://github.com/user-attachments/assets/86cdd6ea-8ee1-43eb-999d-f12cf7dbda13" />
+<img width="1915" height="1078" alt="Screenshot 2026-12-06 173129" src="https://github.com/user-attachments/assets/fd6fcee9-cc23-4b5c-8cb7-7aead69d9699" />
 
 
 ## RESULT
