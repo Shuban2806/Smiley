@@ -23,7 +23,106 @@ Validate the HTML and CSS code and execute the web application in Localhost.
 
 ## PROGRAM
 
+```
+<!DOCTYPE html>
+<html>
+<head>
+<title>Drawing App</title>
+<style>
+  body { font-family: Arial; text-align: center; background: #e8f0ef; }
+  h1 { color: #0f766e; }
+  .tools { margin: 10px; }
+  button, select, input { margin: 4px; padding: 6px; }
+  button { background: #0f766e; color: white; border: none; border-radius: 5px; cursor: pointer; }
+  canvas { background: white; border: 2px solid #0f766e; cursor: crosshair; }
+</style>
+</head>
+<body>
+  <h1>Drawing Application</h1>
 
+  <div class="tools">
+    Shape:
+    <select id="shape">
+      <option value="pen">Pen</option>
+      <option value="line">Line</option>
+      <option value="rect">Rectangle</option>
+      <option value="circle">Circle</option>
+    </select>
+    Color: <input type="color" id="color" value="#000000">
+    Width: <input type="range" id="width" min="1" max="30" value="3">
+    <button id="eraser">Erase</button>
+    <button id="clear">Clear Canvas</button>
+  </div>
+
+  <canvas id="canvas" width="800" height="450"></canvas>
+
+<script>
+  const canvas = document.getElementById("canvas");
+  const ctx = canvas.getContext("2d");
+  const shapeSelect = document.getElementById("shape");
+  const colorInput = document.getElementById("color");
+  const widthInput = document.getElementById("width");
+
+  let drawing = false;
+  let erasing = false;
+  let startX, startY, saved;
+
+  ctx.fillStyle = "white";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  canvas.onmousedown = function (e) {
+    drawing = true;
+    startX = e.offsetX;
+    startY = e.offsetY;
+    saved = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    ctx.lineWidth = widthInput.value;
+    ctx.lineCap = "round";
+    ctx.strokeStyle = erasing ? "white" : colorInput.value;
+    ctx.beginPath();
+    ctx.moveTo(startX, startY);
+  };
+
+  canvas.onmousemove = function (e) {
+    if (!drawing) return;
+    let x = e.offsetX;
+    let y = e.offsetY;
+    let shape = shapeSelect.value;
+
+    if (erasing || shape === "pen") {
+      ctx.lineTo(x, y);
+      ctx.stroke();
+    } else {
+      ctx.putImageData(saved, 0, 0);
+      ctx.beginPath();
+      if (shape === "line") {
+        ctx.moveTo(startX, startY);
+        ctx.lineTo(x, y);
+      } else if (shape === "rect") {
+        ctx.rect(startX, startY, x - startX, y - startY);
+      } else if (shape === "circle") {
+        let r = Math.hypot(x - startX, y - startY);
+        ctx.arc(startX, startY, r, 0, 2 * Math.PI);
+      }
+      ctx.stroke();
+    }
+  };
+
+  canvas.onmouseup = function () { drawing = false; };
+  canvas.onmouseleave = function () { drawing = false; };
+
+  shapeSelect.onchange = function () { erasing = false; };
+  colorInput.onchange = function () { erasing = false; };
+
+  document.getElementById("eraser").onclick = function () { erasing = true; };
+
+  document.getElementById("clear").onclick = function () {
+    ctx.fillStyle = "white";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  };
+</script>
+</body>
+</html>
+```
 
 ## OUTPUT
 
